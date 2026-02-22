@@ -1,0 +1,15 @@
+name: Infrastructure Security
+on: [push]
+
+jobs:
+  sast-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Run HellVantage Core
+        uses: hellvantage/hellvantage@v1.0.0
+        with:
+          target_directory: '.'
+          output_format: 'text'
